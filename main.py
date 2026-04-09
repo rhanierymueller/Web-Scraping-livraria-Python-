@@ -2,8 +2,16 @@ import csv
 import requests
 from bs4 import BeautifulSoup
 
+# Durante o desenvolvimento, o CSV gerado apresentava o símbolo £ corrompido como Â£. Com o auxílio do Claude Code, 
+# encontrei que o problema era de encoding: a biblioteca requests inferiu incorretamente o encoding da resposta como latin-1. 
+
+
+# A solução aplicada foi forçar resposta.encoding = "utf-8" antes de processar o texto....
+
 url = "http://books.toscrape.com/"
 resposta = requests.get(url)
+
+resposta.encoding = "utf-8"
 
 if resposta.status_code != 200:
     print(f"Erro ao conectar ao site. Status: {resposta.status_code}")
